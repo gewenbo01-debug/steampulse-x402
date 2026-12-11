@@ -1,0 +1,28 @@
+{
+  "name": "steampulse-x402",
+  "version": "1.0.0",
+  "description": "Zero-API-key Steam Catalog Search, Live CCU, Deals Feed & Regional Pricing Parity Oracle (Remote MCP, CLI, $19 Indie Intel Kit & x402 Base USDC).",
+  "type": "module",
+  "main": "server.js",
+  "bin": {
+    "steampulse-x402": "./bin/cli.mjs"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/verify.mjs"
+  },
+  "keywords": [
+    "steam-api",
+    "steam-catalog",
+    "indie-game-analytics",
+    "game-pricing",
+    "x402",
+    "mcp",
+    "base-usdc"
+  ],
+  "author": "GeWenbo (gewenbo.eth)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

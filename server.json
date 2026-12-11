@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gewenbo01-debug/steampulse-x402",
+  "title": "SteamPulse x402 — Steam Catalog Search, Live CCU, Deals & Regional Pricing Oracle",
+  "description": "Zero-key Steam catalog search (genre/price filters), live CCU, deals & regional pricing.",
+  "repository": {
+    "url": "https://github.com/gewenbo01-debug/steampulse-x402",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://steam.psyverse.fun/mcp"
+    }
+  ]
+}
