@@ -125,43 +125,51 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       version: SERVICE_VERSION,
       description:
         "Zero-API-key Steam Store catalog search, live concurrent players (CCU), specials feed & regional pricing parity oracle with x402 Base USDC micropayments.",
+      "x-guidance":
+        "Use FREE /api/sample/search, /api/sample/app, /api/sample/deals for previews. Use PAID /api/steam/search ($0.004), /api/steam/app ($0.005), or /api/steam/deals ($0.003) via Base USDC x402.",
       contact: { name: "Gewenbo", url: PAYMENT_PORTAL },
     },
     servers: [{ url: baseUrl }],
     paths: {
       "/api/health": {
         get: {
+          operationId: "healthCheck",
           summary: "Service health & payment configuration",
+          security: [],
           responses: { "200": { description: "Healthy service status" } },
         },
       },
       "/api/sample/search": {
         get: {
+          operationId: "sampleSteamSearch",
           summary: "Free deterministic Steam catalog search sample",
+          security: [],
           responses: { "200": { description: "Sample Steam search JSON" } },
         },
       },
       "/api/sample/app": {
         get: {
+          operationId: "sampleSteamApp",
           summary: "Free deterministic Steam app audit sample",
+          security: [],
           responses: { "200": { description: "Sample Steam app audit JSON" } },
         },
       },
       "/api/sample/deals": {
         get: {
+          operationId: "sampleSteamDeals",
           summary: "Free deterministic Steam deals feed sample",
+          security: [],
           responses: { "200": { description: "Sample Steam deals JSON" } },
         },
       },
       "/api/steam/search": {
         get: {
+          operationId: "searchSteamCatalogX402",
           summary: "Search Steam catalog by title, genre, max price, discount, platform & live CCU ($0.004 Base USDC)",
           "x-payment-info": {
-            protocol: "x402",
-            network: "eip155:8453",
-            asset: BASE_USDC_ADDRESS,
-            amount: PRICING.searchAtomic,
-            payTo: PAY_TO_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.004", currency: "USD" },
           },
           parameters: [
             { name: "query", in: "query", schema: { type: "string" } },
@@ -181,13 +189,11 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       },
       "/api/steam/app": {
         get: {
+          operationId: "auditSteamAppX402",
           summary: "Audit a Steam AppID or title for live CCU, reviews & regional pricing ($0.005 Base USDC)",
           "x-payment-info": {
-            protocol: "x402",
-            network: "eip155:8453",
-            asset: BASE_USDC_ADDRESS,
-            amount: PRICING.appAuditAtomic,
-            payTo: PAY_TO_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.005", currency: "USD" },
           },
           parameters: [
             { name: "appid", in: "query", schema: { type: "integer" } },
@@ -202,13 +208,11 @@ export function buildOpenApiSpec(baseUrl = CANONICAL_URL) {
       },
       "/api/steam/deals": {
         get: {
+          operationId: "getSteamDealsX402",
           summary: "Fetch Steam specials, top sellers & new releases filtered by discount/price ($0.003 Base USDC)",
           "x-payment-info": {
-            protocol: "x402",
-            network: "eip155:8453",
-            asset: BASE_USDC_ADDRESS,
-            amount: PRICING.dealsAtomic,
-            payTo: PAY_TO_ADDRESS,
+            protocols: [{ x402: { network: "eip155:8453", asset: "USDC" } }],
+            price: { mode: "fixed", amount: "0.003", currency: "USD" },
           },
           parameters: [
             { name: "category", in: "query", schema: { type: "string", enum: ["specials", "top_sellers", "new_releases", "coming_soon", "all"] } },
