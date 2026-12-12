@@ -1,4 +1,6 @@
 # SteamPulse x402
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-gewenbo01-debug-steampulse-x402-8281c516/badge.svg)](https://www.tensorblock.co/mcp/servers/github-gewenbo01-debug-steampulse-x402-8281c516)
+
 
 Zero-API-key Steam Store catalog search (genre, max price, discount, platform), live concurrent players (CCU), US/CN/JP/DE regional pricing parity & specials feed for AI agents and indie game studios.
 
