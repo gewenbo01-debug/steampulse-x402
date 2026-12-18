@@ -1,19 +1,159 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/", "destination": "/api/index" },
-    { "source": "/guides/(.*)", "destination": "/api/index" },
-    { "source": "/report", "destination": "/api/index" },
-    { "source": "/report/(.*)", "destination": "/api/index" },
-    { "source": "/badge.svg", "destination": "/api/index" },
-    { "source": "/api/(.*)", "destination": "/api/index" },
-    { "source": "/mcp", "destination": "/api/index" },
-    { "source": "/.well-known/(.*)", "destination": "/api/index" },
-    { "source": "/openapi.json", "destination": "/api/index" },
-    { "source": "/llms.txt", "destination": "/api/index" },
-    { "source": "/sitemap.xml", "destination": "/api/index" },
-    { "source": "/robots.txt", "destination": "/api/index" },
-    { "source": "/icon.svg", "destination": "/api/index" },
-    { "source": "/og.png", "destination": "/api/index" }
+    {
+      "source": "/.well-known/x402",
+      "destination": "/generated/x402.json"
+    },
+    {
+      "source": "/.well-known/x402.json",
+      "destination": "/generated/x402-json.json"
+    },
+    {
+      "source": "/.well-known/mcp.json",
+      "destination": "/generated/mcp-json.json"
+    },
+    {
+      "source": "/guides/steam-catalog-search-api-without-key",
+      "destination": "/generated/guides/steam-catalog-search-api-without-key.html"
+    },
+    {
+      "source": "/guides/steam-live-concurrent-players-ccu-api",
+      "destination": "/generated/guides/steam-live-concurrent-players-ccu-api.html"
+    },
+    {
+      "source": "/guides/steam-regional-pricing-parity-checker",
+      "destination": "/generated/guides/steam-regional-pricing-parity-checker.html"
+    },
+    {
+      "source": "/guides/steam-specials-top-sellers-deals-feed",
+      "destination": "/generated/guides/steam-specials-top-sellers-deals-feed.html"
+    },
+    {
+      "source": "/guides/steam-mcp-server-claude-cursor",
+      "destination": "/generated/guides/steam-mcp-server-claude-cursor.html"
+    },
+    {
+      "source": "/guides/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/report",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/report/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/badge.svg",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/mcp",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/.well-known/(.*)",
+      "destination": "/api/index"
+    }
+  ],
+  "buildCommand": "node build-static.mjs",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/openapi.json",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/generated/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/icon.svg",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/og.png",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/guides/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    }
   ]
 }
